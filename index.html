@@ -1,119 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Indie Game Corner | Play in Browser</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>indie corner</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
+<div class="page">
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="index.html" class="logo">
-        <div class="logo-badge">G</div>
-        <span>Indie<strong>Corner</strong></span>
-      </a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>Home</span>
-        </a>
-
-        <a href="about.html" class="nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          <span>About Us</span>
-        </a>
-
-        <a href="contact.html" class="nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          <span>Contact</span>
-        </a>
-      </nav>
-
-      <button class="mobile-btn" id="mobileBtn" aria-label="Toggle Navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+  <header class="masthead">
+    <div class="brand scrap">
+      <i class="tape bc" aria-hidden="true"></i>
+      <a href="index.html" class="wordmark">indie corner<span class="dot">.</span></a>
     </div>
+
+    <nav class="nav scrap" id="navLinks">
+      <i class="tape bc" aria-hidden="true"></i>
+      <a href="index.html" class="nav-link">games</a>
+      <a href="about.html" class="nav-link">about</a>
+      <a href="contact.html" class="nav-link">contact</a>
+    </nav>
+
+    <button class="mobile-btn" id="mobileBtn" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
-  <main class="page-content">
-    <div class="container">
-      <div class="page-intro">
-        <h1>Play Small Games Directly in Your Browser</h1>
-        <p class="text-sub text-justified">
-          Welcome to our lightweight indie arcade. We created three classic mini-games built completely with standard HTML5 Canvas, modern CSS layouts, and plain JavaScript without loading any external engines or game frameworks. Select a game below, hit start, and try to set a high score.
+  <main>
+    <section class="intro">
+      <h1 class="cut"><span>three</span><span class="under">small</span><span>games</span></h1>
+
+      <div class="intro-row">
+        <p class="note scrap">
+          <i class="tape tc" aria-hidden="true"></i>
+          made to be played for five minutes. pick one, press start, try to beat your own score. nothing to install, no accounts, and the scores stay in this browser.
         </p>
+
+        <div class="arrow" aria-hidden="true">
+          <span class="arrow-label">start here</span>
+          <svg viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M130 14c-34 3-57 17-72 42"/>
+            <path d="M58 56L74 52"/>
+            <path d="M58 56L54 40"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="machine">
+      <div class="tabs">
+        <button class="game-tab active" data-game="dodge">asteroid dodge</button>
+        <button class="game-tab" data-game="brick">brick bounce</button>
+        <button class="game-tab" data-game="snake">classic snake</button>
       </div>
 
-      <section class="game-station">
-        <div class="game-tabs">
-          <button class="game-tab active" data-game="dodge">Asteroid Dodge</button>
-          <button class="game-tab" data-game="brick">Brick Bounce</button>
-          <button class="game-tab" data-game="snake">Classic Snake</button>
-        </div>
+      <div class="frame">
+        <i class="tape lm" aria-hidden="true"></i>
+        <i class="tape rm" aria-hidden="true"></i>
 
-        <div class="scoreboard">
-          <div>CURRENT GAME: <strong id="gameName">Asteroid Dodge</strong></div>
-          <div>SCORE: <strong id="scoreVal">0</strong> | HIGH: <strong id="highVal">0</strong></div>
-        </div>
-
-        <canvas id="gameCanvas"></canvas>
-
-        <div class="game-bar">
-          <span class="instructions-text" id="gameTip">
-            Controls: Left / Right keys or mouse. Collect blue squares (+10), avoid red rocks.
+        <div class="readout">
+          <span class="gname" id="gameName">asteroid dodge</span>
+          <span class="stats">
+            <span class="stat score">score <strong id="scoreVal">0</strong></span>
+            <span class="stat">best <strong id="highVal">0</strong></span>
           </span>
-          <button id="startBtn" class="btn btn-primary">Start Game</button>
-        </div>
-      </section>
-
-      <section class="instructions-grid">
-        <div class="info-box">
-          <h3>1. Asteroid Dodge</h3>
-          <p class="text-justified">
-            Control your craft at the bottom of the screen. Slide left and right to intercept drifting blue power cores for points while dodging incoming red meteorites.
-          </p>
         </div>
 
-        <div class="info-box">
-          <h3>2. Brick Bounce</h3>
-          <p class="text-justified">
-            A single-player breakout challenge. Keep the white ball in play using your paddle, aiming to clear every row of bricks without letting the ball fall past your paddle.
-          </p>
+        <div class="screen">
+          <canvas id="gameCanvas"></canvas>
         </div>
 
-        <div class="info-box">
-          <h3>3. Classic Snake</h3>
-          <p class="text-justified">
-            Navigate your snake across the grid using the arrow keys. Eat the red apples to grow longer and increase your score, but make sure not to crash into the walls or your own tail.
-          </p>
+        <div class="machine-foot">
+          <span class="tip" id="gameTip">Controls: Left / Right keys or mouse. Collect blue squares (+10), avoid red rocks.</span>
+          <button id="startBtn" class="btn">start</button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="games">
+      <h2>the three, and how to play them</h2>
+
+      <div class="game-row">
+        <h3>asteroid dodge</h3>
+        <div>
+          <p>slide your ship along the bottom, catch the blue cores and keep clear of the rocks.</p>
+          <p class="keys">left and right arrows, or drag with the mouse</p>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <h3>brick bounce</h3>
+        <div>
+          <p>keep the ball up with the paddle and knock out every brick before it gets past you.</p>
+          <p class="keys">mouse, arrow keys or your finger</p>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <h3>classic snake</h3>
+        <div>
+          <p>eat the apples, get longer, and don't run into the wall or your own tail.</p>
+          <p class="keys">the four arrow keys</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; 2026 Indie Game Corner. Built with clean HTML, CSS, and vanilla JS.</p>
-      <p class="footer-credit">Brihaspati Koirala</p>
-    </div>
+  <footer class="foot">
+    <p>&copy; 2026 indie corner</p>
+    <p class="name">Brihaspati Koirala</p>
   </footer>
+</div>
 
+<script>
+(function () {
+  var machine = document.querySelector('.machine');
+  var start = document.getElementById('startBtn');
+  var tabs = document.querySelectorAll('.game-tab');
+  var score = document.getElementById('scoreVal');
+  var lastTick = 0;
+
+  if (machine && start) {
+    start.addEventListener('click', function () {
+      machine.classList.add('playing');
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      if (machine) machine.classList.remove('playing');
+    });
+  });
+
+  if (score && window.MutationObserver) {
+    var obs = new MutationObserver(function () {
+      var now = Date.now();
+      if (now - lastTick < 90) return;
+      lastTick = now;
+      score.classList.remove('tick');
+      void score.offsetWidth;
+      score.classList.add('tick');
+    });
+    obs.observe(score, { childList: true, characterData: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>
