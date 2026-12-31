@@ -408,11 +408,11 @@
 
         if (gameTip) {
           if (currentGame === 'dodge') {
-            gameTip.textContent = 'Controls: Left / Right keys or mouse. Collect blue squares (+10), avoid red rocks.';
+            gameTip.textContent = 'left and right arrows, or the mouse';
           } else if (currentGame === 'brick') {
-            gameTip.textContent = 'Controls: Move paddle to bounce the ball and destroy the blue bricks (+15).';
+            gameTip.textContent = 'mouse, arrow keys or your finger';
           } else {
-            gameTip.textContent = 'Controls: Arrow keys (Up, Down, Left, Right). Eat red apples (+20) and grow.';
+            gameTip.textContent = 'the four arrow keys';
           }
         }
 
@@ -468,7 +468,7 @@
 
         if (isValid) {
           if (alertBox) {
-            alertBox.textContent = 'Message sent! Thanks ' + nameInput.value.trim() + ', we will get back to you soon.';
+            alertBox.textContent = 'Thanks ' + nameInput.value.trim() + '. Nothing is sent yet - this form only checks what you typed.';
             alertBox.classList.add('show');
           }
           form.reset();
@@ -487,3 +487,4 @@
     initContactForm();
   });
 })();
+
